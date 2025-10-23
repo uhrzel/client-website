@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fancy Footwork</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Header Section -->
+    <header>
+      <div class="left-side">
+        <div class="logo">
+          <a href="#homepage" aria-label="Fancy Footwork Home">
+            <img src="assets/LOGO.png" alt="Fancy Footwork Logo" />
+          </a>
+        </div>
+
+        <div class="search" role="search">
+          <input
+            type="text"
+            placeholder="Search shoes..."
+            name="search"
+            aria-label="Search shoes"
+          />
+          <button type="submit" aria-label="Search"></button>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li>
+            <a href="#homepage" onclick="showSection('homepage')">Home</a>
+          </li>
+          <li><a href="#shop" onclick="showSection('shop')">Shop</a></li>
+          <li>
+            <a href="#cart" onclick="showSection('cart')"
+              >Cart (<span id="cart-count">0</span>)</a
+            >
+          </li>
+          <li>
+            <a href="#about" onclick="showSection('aboutus')">About us</a>
+          </li>
+          <li><a href="#signup" onclick="showSection('signup')">Sign Up</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <section id="homepage">
+      <section class="hero">
+        <div class="slider">
+          <img
+            src="assets/slider1.png"
+            alt="Shoe Slide 1"
+            class="slide active"
+          />
+          <img src="assets/slider2.png" alt="Shoe Slide 2" class="slide" />
+          <img src="assets/slider3.png" alt="Shoe Slide 3" class="slide" />
+        </div>
+        <div class="hero-content">
+          <h1>Discover the Latest Shoe Trends</h1>
+          <p>
+            High-quality shoes for every occasion. Shop now and step up your
+            style!
+          </p>
+          <button onclick="showSection('shop')">Shop Now</button>
+        </div>
+      </section>
+
+      <!-- Featured Products Section -->
+      <section class="featured-products">
+        <h2>Featured Shoes</h2>
+        <div class="product-grid">
+          <div class="product">
+            <img src="assets/NikePegasus41_Sports.png" alt="Nike Pegasus 41" />
+            <h3>Nike Pegasus 41</h3>
+            <p>₱7,395</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(0)"
+            >
+              View Details
+            </button>
+          </div>
+          <div class="product">
+            <img
+              src="assets/AdizeroAdiosPro4_Sports.png"
+              alt="Adizero Adios Pro 4 Shoes"
+            />
+            <h3>Adizero Adios Pro 4 Shoes</h3>
+            <p>₱13,000</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(1)"
+            >
+              View Details
+            </button>
+          </div>
+          <div class="product">
+            <img
+              src="assets/530UnisexSneakers_Sports.png"
+              alt="530 Unisex Sneakers Shoes"
+            />
+            <h3>530 Unisex Sneakers Shoes</h3>
+            <p>₱6,795</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(3)"
+            >
+              View Details
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories Section -->
+      <section class="categories">
+        <h2>Shop by Category</h2>
+        <div class="category-grid">
+          <div class="category-item" onclick="filterProducts('LifeStyle')">
+            <img src="assets/slider2.png" alt="lifestyle Shoes" />
+            <h3>LifeStyle's Shoes</h3>
+          </div>
+          <div class="category-item" onclick="filterProducts('Sports')">
+            <img src="assets/slider3.png" alt="sports shoes" />
+            <h3>Sport's Shoes</h3>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- SHOP SECTION -->
+    <section id="shop" class="hidden">
+      <div class="category-wrapper">
+        <div class="category-intro">
+          <h2>Explore Our Shop</h2>
+          <p>
+            Discover our collections of featured arrivals, lifestyle and sports
+            footwear. Choose the ideal pair to enhance your everyday look.
+          </p>
+        </div>
+
+        <section class="category">
+          <a
+            href="#"
+            class="category-box"
+            onclick="event.preventDefault(); filterProducts('Featured')"
+          >
+            <div class="dark-overlay"></div>
+            <h3>Featured & New</h3>
+          </a>
+
+          <a
+            href="#"
+            class="category-box"
+            onclick="event.preventDefault(); filterProducts('LifeStyle')"
+          >
+            <div class="dark-overlay"></div>
+            <h3>Life Style Shoes</h3>
+          </a>
+
+          <a
+            href="#"
+            class="category-box"
+            onclick="event.preventDefault(); filterProducts('Sports')"
+          >
+            <div class="dark-overlay"></div>
+            <h3>Sports Shoes</h3>
+          </a>
+        </section>
+
+        <h2>Shop All Shoes</h2>
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterProducts('All')">
+            All
+          </button>
+          <button class="filter-btn" onclick="filterProducts('LifeStyle')">
+            Life Style
+          </button>
+          <button class="filter-btn" onclick="filterProducts('Sports')">
+            Sports
+          </button>
+        </div>
+
+        <!-- Featured -->
+        <div class="product-grid" id="shop-products">
+          <div
+            class="product"
+            data-category="Featured"
+            onclick="openProductDetail(0)"
+          >
+            <img src="assets/NikePegasus41_Sports.png" alt="Nike Pegasus 41" />
+            <h3>Nike Pegasus 41</h3>
+            <p>₱7,395</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(0)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="Featured"
+            onclick="openProductDetail(1)"
+          >
+            <img
+              src="assets/AdidasDropsetStrengthTraining_Sports.jpg"
+              alt="Adidas Dropset Strength Training Shoes"
+            />
+            <h3>Adidas Dropset Strength Training Shoes</h3>
+            <p>₱8,000</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(1)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="Featured"
+            onclick="openProductDetail(10)"
+          >
+            <img
+              src="assets/NikeCourtLegacyLift_LifeStyle.png"
+              alt="Nike Court Legacy Lift"
+            />
+            <h3>Nike Court Legacy Lift</h3>
+            <p>₱ 4,495</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(10)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <!-- Sports -->
+          <div
+            class="product"
+            data-category="Sports"
+            onclick="openProductDetail(0)"
+          >
+            <img src="assets/NikePegasus41_Sports.png" alt="Nike Pegasus 41" />
+            <h3>Nike Pegasus 41</h3>
+            <p>₱7,395</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(0)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="Sports"
+            onclick="openProductDetail(1)"
+          >
+            <img
+              src="assets/AdidasDropsetStrengthTraining_Sports.jpg"
+              alt="Adidas Dropset Strength Training Shoes"
+            />
+            <h3>Adidas Dropset Strength Training Shoes</h3>
+            <p>₱8,000</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(1)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="Sports"
+            onclick="openProductDetail(2)"
+          >
+            <img
+              src="assets/SoftrideSeraGleamSneakersWomen_Sports.jpg"
+              alt="Softride Sera Gleam Sneakers Women"
+            />
+            <h3>Softride Sera Gleam Sneakers Women</h3>
+            <p>₱4,200</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(2)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="Sports"
+            onclick="openProductDetail(3)"
+          >
+            <img
+              src="assets/AdizeroAdiosPro4_Sports.png"
+              alt="Adizero Adios Pro 4 Shoes"
+            />
+            <h3>Adizero Adios Pro 4 Shoes</h3>
+            <p>₱13,000</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(3)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="Sports"
+            onclick="openProductDetail(4)"
+          >
+            <img
+              src="assets/530UnisexSneakers_Sports.png"
+              alt="530 Unisex Sneakers Shoes"
+            />
+            <h3>530 Unisex Sneakers Shoes</h3>
+            <p>₱ 6,795</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(4)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="Sports"
+            onclick="openProductDetail(5)"
+          >
+            <img
+              src="assets/VomeroPlusRoadRunning_Sports.png"
+              alt="Vomero Plus Road Running Shoes"
+            />
+            <h3>Vomero Plus Road Running Shoes</h3>
+            <p>₱ 7,516</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(5)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="Sports"
+            onclick="openProductDetail(6)"
+          >
+            <img
+              src="assets/JordanHeirSeries_Sports.png"
+              alt="Jordan Heir Series"
+            />
+            <h3>Jordan Heir Series</h3>
+            <p>₱ 3,717</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(6)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="Sports"
+            onclick="openProductDetail(7)"
+          >
+            <img src="assets/Nike P-6000_Sport.png" alt="Nike P-6000" />
+            <h3>Nike P-6000</h3>
+            <p>₱ 6,195</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(7)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="Sports"
+            onclick="openProductDetail(8)"
+          >
+            <img
+              src="assets/AdidasTaekwondo_Sports.png"
+              alt="Adidas Taekwondo shoes"
+            />
+            <h3>Adidas Taekwondo shoes</h3>
+            <p>₱ 6,000</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(8)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="Sports"
+            onclick="openProductDetail(9)"
+          >
+            <img
+              src="assets/VelocityNITRO™4Running_Sports.png"
+              alt="Running Shoe"
+            />
+            <h3>Velocity NITRO™ 4 Running Shoes</h3>
+            <p>₱ 7,600</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(9)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <!-- LifeStyle -->
+          <div
+            class="product"
+            data-category="LifeStyle"
+            onclick="openProductDetail(10)"
+          >
+            <img
+              src="assets/NikeCourtLegacyLift_LifeStyle.png"
+              alt="Nike Court Legacy Lift"
+            />
+            <h3>Nike Court Legacy Lift</h3>
+            <p>₱ 4,495</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(10)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="LifeStyle"
+            onclick="openProductDetail(11)"
+          >
+            <img src="assets/SambaJane_LifeStyle.png" alt="Samba Jane" />
+            <h3>Samba Jane</h3>
+            <p>₱ 5,500</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(11)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="LifeStyle"
+            onclick="openProductDetail(12)"
+          >
+            <img src="assets/AirMaxMuse_LifeStyle.png" alt="Air Max Muse" />
+            <h3>Air Max Muse</h3>
+            <p>₱ 8,595</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(12)"
+            >
+              View Details
+            </button>
+          </div>
+          <div
+            class="product"
+            data-category="LifeStyle"
+            onclick="openProductDetail(13)"
+          >
+            <img
+              src="assets/NewBalance237Women_LifeStyle.jpg"
+              alt="New Balance 237 Women"
+            />
+            <h3>New Balance 237 Women</h3>
+            <p>₱ 5,995</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(13)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="LifeStyle"
+            onclick="openProductDetail(14)"
+          >
+            <img
+              src="assets/SpeedcatOGSneakersUnisex_LifeStyle.png"
+              alt="Speedcat OG Sneakers Unisex"
+            />
+            <h3>Speedcat OG Sneakers Unisex</h3>
+            <p>₱ 7,100</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(14)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="LifeStyle"
+            onclick="openProductDetail(15)"
+          >
+            <img
+              src="assets/PUMA x ROSÉ Speedcat Lea Sneakers Women_LifeStyle.png"
+              alt="PUMA x ROSÉ Speedcat Lea Sneakers Women"
+            />
+            <h3>PUMA x ROSÉ Speedcat Lea Sneakers Women</h3>
+            <p>₱ 7,900</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(15)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="LifeStyle"
+            onclick="openProductDetail(16)"
+          >
+            <img
+              src="assets/Samba OG Sneakers Shoes_LifeStyle.png"
+              alt="Samba OG Sneakers Shoes"
+            />
+            <h3>Samba OG Sneakers Shoes</h3>
+            <p>₱ 6,800</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(16)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="LifeStyle"
+            onclick="openProductDetail(17)"
+          >
+            <img
+              src="assets/Cloud 6 Women_s Sneaker_s Shoes_LifeStyle.png"
+              alt="Cloud 6 Women's Sneaker's Shoes"
+            />
+            <h3>Cloud 6 Women's Sneaker's Shoes</h3>
+            <p>₱ 8,590</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(17)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="LifeStyle"
+            onclick="openProductDetail(18)"
+          >
+            <img
+              src="assets/Run Star Trainer_LifeStyle.png"
+              alt="Run Star Trainer"
+            />
+            <h3>Run Star Trainer</h3>
+            <p>₱ 4,990</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(18)"
+            >
+              View Details
+            </button>
+          </div>
+
+          <div
+            class="product"
+            data-category="LifeStyle"
+            onclick="openProductDetail(19)"
+          >
+            <img
+              src="assets/Speedcat Suede Cafe Ballet Sneakers Women_LifeStyle.png"
+              alt="Speedcat Suede Cafe Ballet Sneakers Women"
+            />
+            <h3>Speedcat Suede Cafe Ballet Sneakers Women</h3>
+            <p>₱ 5,200</p>
+            <button
+              class="view-details-btn"
+              onclick="event.stopPropagation(); openProductDetail(19)"
+            >
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CART SECTION -->
+    <section id="cart" class="hidden">
+      <h2>Shopping Cart</h2>
+
+      <div class="cart-items" id="cart-items">
+        <div class="empty-cart">
+          <p>Your cart is empty</p>
+          <button class="add-to-cart" onclick="showSection('shop')">
+            Start Shopping
+          </button>
+        </div>
+      </div>
+
+      <div class="cart-summary" id="cart-summary" style="display: none">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cart-total">₱0.00</span>
+        </div>
+        <button class="checkout-btn" id="checkout-btn">
+          Proceed to Checkout
+        </button>
+      </div>
+    </section>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkout-modal" class="modal">
+      <div class="modal-content">
+        <button class="close-btn" onclick="closeCheckout()">&times;</button>
+        <div class="checkout-container">
+          <h2>Checkout</h2>
+          <p>Please confirm your order details below:</p>
+
+          <div id="checkout-items"></div>
+
+          <div class="checkout-summary">
+            <strong>Total: </strong><span id="checkout-total">₱0.00</span>
+          </div>
+
+          <form id="checkout-form">
+            <h3>Shipping Details</h3>
+            <label>Full Name:</label>
+            <input type="text" id="checkout-name" required />
+
+            <label>Address:</label>
+            <input type="text" id="checkout-address" required />
+
+            <label>Phone Number:</label>
+            <input type="text" id="checkout-phone" required />
+
+            <button type="submit" class="confirm-btn">Confirm Order</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal">
+      <div class="modal-content">
+        <button class="close-btn" onclick="closeProductDetail()">
+          &times;
+        </button>
+        <div class="product-detail-container">
+          <div class="product-detail-image">
+            <img id="modal-product-image" src="" alt="Product Image" />
+          </div>
+          <div class="product-detail-info">
+            <h2 id="modal-product-name"></h2>
+            <p class="description" id="modal-product-description"></p>
+            <div class="size-selector-container">
+              <label for="size-select">Select Size:</label>
+              <select id="size-select" class="size-selector">
+                <!-- Sizes will be populated dynamically -->
+              </select>
+            </div>
+            <div class="color-selector-container">
+              <label>Available Colors:</label>
+              <div id="color-options" class="color-options">
+                <!-- Colors will be added dynamically -->
+              </div>
+            </div>
+
+            <ul class="features" id="modal-product-features">
+              <!-- Features will be populated dynamically -->
+            </ul>
+            <div class="price" id="modal-product-price"></div>
+            <button
+              class="add-to-cart-btn-detail"
+              onclick="addToCartFromModal()"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT US SECTION -->
+    <section id="aboutus" class="hidden">
+      <div class="about-container">
+        <h2>About Fancy Footwork</h2>
+        <p>
+          Welcome to <strong>Fancy Footwork</strong>, your premier online
+          destination for high-quality shoes and footwear. We are dedicated to
+          providing a seamless shopping experience for shoe enthusiasts,
+          offering a wide range of styles from lifestyle sneakers to performance
+          sports shoes. Whether you're looking for the latest trends,
+          comfortable everyday wear, or specialized athletic gear, Fancy
+          Footwork has something for everyone.
+        </p>
+
+        <h3>Our Mission</h3>
+        <p>
+          At Fancy Footwork, our mission is to make shoe shopping accessible,
+          enjoyable, and stylish. We curate collections from top brands and
+          emerging designers, ensuring that every pair meets our standards for
+          quality, comfort, and durability. We believe that the right shoes can
+          elevate your style and support your active lifestyle.
+        </p>
+
+        <h3>What We Offer</h3>
+        <ul>
+          <li>
+            <strong>Wide Selection:</strong> From casual sneakers to formal
+            boots, explore categories like Lifestyle, Sports, and Featured
+            arrivals.
+          </li>
+          <li>
+            <strong>Quality Assurance:</strong> All our products are sourced
+            with care, focusing on comfort, innovation, and sustainability.
+          </li>
+          <li>
+            <strong>Easy Shopping:</strong> Browse, select sizes, and add to
+            cart with our user-friendly interface. Detailed product views help
+            you make informed decisions.
+          </li>
+          <li>
+            <strong>Customer Focus:</strong> We're here to help with any
+            questions about fit, style, or orders.
+          </li>
+        </ul>
+
+        <h3>About the Developers</h3>
+        <div class="developers-grid">
+          <div class="developer">
+            <img
+              src="https://i.pinimg.com/736x/c2/4e/bc/c24ebcb2058f189d3e7dba4e49414956.jpg"
+              alt="Developer 1"
+            />
+            <h4>Edelle Abutal</h4>
+            <p>description</p>
+          </div>
+          <div class="developer">
+            <img
+              src="https://i.pinimg.com/736x/93/0f/6b/930f6b9d29b33e97b95140fa256ec6f5.jpg"
+              alt="Developer 2"
+            />
+            <h4>Shanice Dacian</h4>
+            <p>description</p>
+          </div>
+          <div class="developer">
+            <img
+              src="https://i.pinimg.com/736x/85/bc/76/85bc7607650dfd58b5cf139043dff637.jpg"
+              alt="Developer 3"
+            />
+            <h4>Sean Ferrer</h4>
+            <p>description</p>
+          </div>
+          <div class="developer">
+            <img
+              src="https://i.pinimg.com/736x/52/0a/c6/520ac6ce534f9c2026d3567add2f2704.jpg"
+              alt="Developer 3"
+            />
+            <h4>Rhangel Mansilla</h4>
+            <p>description</p>
+          </div>
+          <div class="developer">
+            <img
+              src="https://i.pinimg.com/736x/34/64/ad/3464ad1c33c983b87d66f14b092f11ee.jpg"
+              alt="Developer 3"
+            />
+            <h4>Aron Noriega</h4>
+            <p>description</p>
+          </div>
+          <div class="developer">
+            <img
+              src="https://i.pinimg.com/736x/68/72/07/68720764b6456769eb8a493d0f7fec88.jpg"
+              alt="Developer 3"
+            />
+            <h4>Roy Quines</h4>
+            <p>description</p>
+          </div>
+        </div>
+
+        <h3>Educational Purpose</h3>
+        <p>
+          <em
+            >Please note: Fancy Footwork is developed solely for academic and
+            demonstration purposes as part of a school project. It is not a real
+            e-commerce site, and no actual transactions or sales occur.</em
+          >
+        </p>
+
+        <p>
+          If you have any feedback or questions about the site, feel free to
+          reach out through our contact information in the footer. Thank you for
+          visiting Fancy Footwork!
+        </p>
+      </div>
+    </section>
+
+    <!-- LOG IN SECTION -->
+    <section id="signup" class="hidden">
+      <div class="auth-container">
+        <div class="auth-card">
+          <h2>Welcome to Fancy Footwork</h2>
+
+          <form class="auth-form" id="login-form">
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input
+                type="email"
+                id="loginEmail"
+                name="loginEmail"
+                required
+                aria-label="Email for Log In"
+              />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                name="loginPassword"
+                required
+                minlength="6"
+                aria-label="Password for Log In"
+              />
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="rememberMe" name="rememberMe" />
+              <label for="rememberMe">Remember me</label>
+            </div>
+            <button type="submit" class="btn-auth">Log In</button>
+            <p>
+              New to Fancy Footwork?
+              <a
+                href="#register"
+                onclick="showSection('register')"
+                class="switch-link"
+                >Sign up here</a
+              >
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER SECTION -->
+    <section id="register" class="hidden">
+      <div class="form-container">
+        <form id="registrationForm">
+          <h2>Registration Form</h2>
+
+          <!-- Personal Information -->
+          <div class="section">
+            <h3>Personal Information</h3>
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                placeholder="Enter your first name"
+                required
+              />
+              <div class="error-message" id="firstNameError">
+                First name must contain only letters and be at least 2
+                characters.
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                placeholder="Enter your last name"
+                required
+              />
+              <div class="error-message" id="lastNameError">
+                Last name must contain only letters and be at least 2
+                characters.
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" name="dob" required />
+              <div class="error-message" id="dobError">
+                You must be at least 18 years old.
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+              <div class="error-message" id="genderError">
+                Please select your gender.
+              </div>
+            </div>
+          </div>
+
+          <!-- Address Section -->
+          <div class="section">
+            <h3>Address Information</h3>
+            <div class="form-group">
+              <label for="addressLine1">Address Line 1</label>
+              <input
+                type="text"
+                id="addressLine1"
+                name="addressLine1"
+                placeholder="Locality/House/Street no."
+                required
+              />
+              <div class="error-message" id="addressLine1Error">
+                Address line 1 must be at least 5 characters.
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="addressLine2">Address Line 2</label>
+              <input
+                type="text"
+                id="addressLine2"
+                name="addressLine2"
+                placeholder="Village/City Name"
+              />
+              <div class="error-message" id="addressLine2Error">
+                Address line 2 must be at least 5 characters if provided.
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="state">State/Province</label>
+              <input
+                type="text"
+                id="state"
+                name="state"
+                placeholder="Enter your state name"
+                required
+              />
+              <div class="error-message" id="stateError">
+                State must contain only letters and be at least 2 characters.
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="postalCode">Postal Code</label>
+              <input
+                type="text"
+                id="postalCode"
+                name="postalCode"
+                placeholder="e.g., 1000"
+                pattern="\d{4}"
+                maxlength="4"
+                required
+              />
+              <div class="error-message" id="postalCodeError">
+                Postal code must be exactly 4 digits (Philippine format).
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="country">Country</label>
+              <select id="country" name="country" required>
+                <option value="">Select Country</option>
+                <option value="Philippines">Philippines</option>
+                <option value="USA">USA</option>
+                <option value="Canada">Canada</option>
+                <!-- Add more as needed -->
+              </select>
+              <div class="error-message" id="countryError">
+                Please select your country.
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Section -->
+          <div class="section">
+            <h3>Contact Information</h3>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+              />
+              <div class="error-message" id="emailError">
+                Please enter a valid email address.
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <div class="phone-input">
+                <select id="countryCode" name="countryCode">
+                  <option value="+1">USA (+1)</option>
+                  <option value="+63">Philippines (+63)</option>
+                  <!-- Add more -->
+                </select>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="Enter your contact number"
+                  required
+                />
+              </div>
+              <div class="error-message" id="phoneError">
+                Phone number must contain only digits and be 7-15 characters
+                long.
+              </div>
+            </div>
+          </div>
+
+          <!-- Account Section -->
+          <div class="section">
+            <h3>Account Credentials</h3>
+            <div class="form-group">
+              <label for="password">Create Password</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+              />
+              <div class="error-message" id="passwordError">
+                Password must be at least 8 characters long and include at least
+                one uppercase letter, one lowercase letter, one number, and one
+                special character (e.g., !@#$%^&*).
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Re-enter your password"
+                required
+              />
+              <div class="error-message" id="confirmPasswordError">
+                Passwords do not match.
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="checkbox-group">
+                <input type="checkbox" id="terms" name="terms" required />
+                <label for="terms">I accept all terms and conditions.</label>
+              </div>
+              <div class="error-message" id="termsError">
+                You must accept the terms and conditions.
+              </div>
+            </div>
+          </div>
+
+          <button type="submit">Submit Registration</button>
+        </form>
+        <div class="success-message" id="successMessage">
+          Successfully registered! Redirecting to the homepage...
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+      <p>
+        &copy; 2024 Fancy Footwork. All Rights Reserved |
+        <a href="#" aria-label="Facebook"> Facebook</a>
+        <a href="#" aria-label="Instagram"> Instagram</a>
+        <a href="#" aria-label="Twitter"> Twitter</a>
+      </p>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </footer>
+
+    <script src="scripts.js"></script>
+    <script src="shanice_script.js"></script>
+  </body>
+</html>
